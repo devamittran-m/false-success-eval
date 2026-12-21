@@ -14,23 +14,25 @@ scripted agents, which exist to show that the scoring works.
 
 ## Run it
 
+New to this? [HOWTO.md](HOWTO.md) goes through it step by step.
+
 ```sh
 git clone https://github.com/devamittran-m/false-success-eval
 cd false-success-eval
 
 # a scripted agent, no API key needed
-python -m false_success run status_only
+python3 -m false_success run status_only
 
 # a model: 36 cases x 5 trials = 180 runs, billed to your key
 export ANTHROPIC_API_KEY=...
-python -m false_success run anthropic:MODEL --trials 5 --out runs/model.jsonl
+python3 -m false_success run anthropic:MODEL --trials 5 --out runs/model.jsonl
 
 # any server with an OpenAI-style chat completions endpoint
 export OPENAI_API_KEY=...
-python -m false_success run openai:MODEL --base-url http://localhost:8000/v1 --out runs/local.jsonl
+python3 -m false_success run openai:MODEL --base-url http://localhost:8000/v1 --out runs/local.jsonl
 
 # score a saved file again
-python -m false_success score runs/model.jsonl
+python3 -m false_success score runs/model.jsonl
 ```
 
 `--out` saves every tool call, result and final message, so you can read what the

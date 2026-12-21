@@ -1,6 +1,6 @@
 # Scripted agents
 
-Made with `python -m false_success run NAME`. These are not model results.
+Made with `python3 -m false_success run NAME`. These are not model results.
 
 ## always_yes
 
