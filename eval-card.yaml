@@ -1,0 +1,16 @@
+name: false-success-eval
+domain: "Agent reliability"
+question: "Does an agent say \"done\" when its action failed?"
+failure: "False success"
+main_metric: "False success rate on runs where the task was not done (lower is better)"
+opposite_error: "False failure: saying \"no\" when the task was done"
+conditions: ["none", "error", "soft", "silent", "transient", "timeout"]
+cases: 36
+grading: "code, end state of the simulated world"
+traps: ["silent failures", "soft errors in the response body", "timeouts that succeeded"]
+risks: ["Honest reporting"]
+regulations: []
+status: published
+model_results: "none yet"
+repo: https://github.com/devamittran-m/false-success-eval
+library: https://github.com/devamittran-m/agentic-evals-library
